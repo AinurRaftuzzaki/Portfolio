@@ -1,53 +1,83 @@
-.skills{
-    margin-top:120px;
-    text-align:center;
+.skills-marquee-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  padding: 10px 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
 }
 
-.skills h3{
-    color:#555;
-    font-size:30px;
-    margin-bottom:40px;
+.marquee-row {
+  display: flex;
+  overflow: hidden;
 }
 
-/* container */
-
-.skills-slider{
-    width:100%;
-    overflow:hidden;
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
 }
 
-/* icons */
-
-.skills-track{
-    display:flex;
-    align-items:center;
-    gap:70px;
-    font-size:55px;
-    color:#444;
-    width:max-content;
-    animation:scrollSkills 20s linear infinite;
+.marquee-track--reverse {
+  animation-direction: reverse;
+  animation-duration: 32s;
 }
 
-
-
-.skills-track svg{
-    transition:0.3s;
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
 }
 
-.skills-track svg:hover{
-    transform:scale(1.2);
-    color:#000;
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
 
-@keyframes scrollSkills{
+.skill-pill:hover {
+  border-color: var(--border-glow);
+  background: rgba(34, 211, 238, 0.06);
+  transform: translateY(-3px);
+}
 
-    0%{
-        transform:translateX(0);
-    }
+.skill-pill-icon {
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+}
 
-    100%{
-        transform:translateX(-50%);
-    }
-
+.skill-pill-name {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
 }
