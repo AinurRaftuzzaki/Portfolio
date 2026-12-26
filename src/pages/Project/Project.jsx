@@ -7,6 +7,8 @@ import {
   FaBookOpen,
   FaRocket,
   FaGraduationCap,
+  FaFilm,
+  FaCalendarAlt,
 } from "react-icons/fa";
 import BlurText from "../../components/reactbits/BlurText";
 import SpotlightCard from "../../components/reactbits/SpotlightCard";
@@ -81,6 +83,34 @@ const projects = [
       accent: "#10b981",
       tag: "study-hub",
       lines: ["Notes • Tasks • Schedule", "Student Workspace"],
+    },
+  },
+  {
+    title: "KieeraFest",
+    category: "Web App",
+    desc: "Website festival & event interaktif berbasis TypeScript dengan tampilan modern untuk eksplorasi acara, jadwal, dan informasi tiket.",
+    skills: ["TypeScript", "React", "Vercel"],
+    github: "https://github.com/AinurRaftuzzaki/KieeraFest",
+    demo: "https://kieera-fest.vercel.app",
+    preview: {
+      icon: <FaCalendarAlt />,
+      accent: "#22d3ee",
+      tag: "kieera-fest.vercel.app",
+      lines: ["Festival • Lineup • Tickets", "Interactive Event Web"],
+    },
+  },
+  {
+    title: "Bioskopia",
+    category: "Web App",
+    desc: "Aplikasi web pemesanan & eksplorasi film bioskop berbasis TypeScript dengan pemilihan kursi dan jadwal tayang.",
+    skills: ["TypeScript", "Frontend", "UI Design"],
+    github: "https://github.com/AinurRaftuzzaki/Bioskopia",
+    demo: null,
+    preview: {
+      icon: <FaFilm />,
+      accent: "#10b981",
+      tag: "bioskopia",
+      lines: ["Now Showing • Seat Map", "Cinema Booking UI"],
     },
   },
 ];
